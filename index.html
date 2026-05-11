@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>شرح الفصل الرابع: مهارات التواصل مع الآخرين</title>
+    <!-- استدعاء خطوط رسمية وفاخرة -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Light Theme - Royal & Classic */
+            --bg-color: #fdfbf7;
+            --text-main: #1a1a1a;
+            --text-muted: #4a4a4a;
+            --primary: #0f172a; 
+            --secondary: #c5a059; 
+            --secondary-light: rgba(197, 160, 89, 0.1);
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --accent-exam: #8b0000;
+            --accent-example: #1e4620;
+            --shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 12px 35px rgba(15, 23, 42, 0.08);
+            --radius: 8px;
+        }
+
+        [data-theme="dark"] {
+            /* Dark Theme - Executive & Luxurious */
+            --bg-color: #0a0a0a;
+            --text-main: #f0f0f0;
+            --text-muted: #a0a0a0;
+            --primary: #c5a059;
+            --secondary: #c5a059;
+            --secondary-light: rgba(197, 160, 89, 0.08);
+            --card-bg: #141414;
+            --border-color: #2a2a2a;
+            --accent-exam: #ff4d4d;
+            --accent-example: #4caf50;
+            --shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            --shadow-hover: 0 12px 35px rgba(197, 160, 89, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-color);
+            line-height: 1.8;
+            font-size: 16px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        #progressBar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 4px;
+            background: var(--secondary);
+            z-index: 1000;
+            width: 0%;
+            box-shadow: 0 0 10px var(--secondary);
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 4rem 1.5rem;
+            text-align: center;
+            position: relative;
+            border-bottom: 4px solid var(--secondary);
+            background-image: linear-gradient(rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.95)), url('data:image/svg+xml;utf8,<svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><circle cx="2" cy="2" r="1" fill="%23c5a059" opacity="0.2"/></svg>');
+        }
+        [data-theme="dark"] header {
+            background-color: #050505;
+            background-image: none;
+            border-bottom: 1px solid var(--secondary);
+        }
+
+        header h1 {
+            font-family: 'Amiri', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        header p {
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+            color: #d1d5db;
+        }
+
+        .author-badge {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 8px 30px;
+            border: 1px solid var(--secondary);
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+            background: rgba(0,0,0,0.3);
+        }
+
+        /* Floating Index Menu Button */
+        #menu-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: var(--secondary);
+            border: 1px solid var(--secondary);
+            padding: 10px 15px;
+            border-radius: var(--radius);
+            font-family: 'Cairo', sans-serif;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            z-index: 1001;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        #menu-btn:hover { background: var(--secondary); color: #fff; }
+
+        /* Fullscreen Modal Index */
+        #index-modal {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        #index-modal.active { display: flex; opacity: 1; }
+        
+        .modal-content {
+            background: var(--card-bg);
+            border: 2px solid var(--secondary);
+            width: 90%;
+            max-width: 500px;
+            max-height: 85vh;
+            border-radius: var(--radius);
+            overflow-y: auto;
+            padding: 20px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        .modal-header {
+            font-family: 'Amiri', serif;
+            color: var(--primary);
+            font-size: 1.8rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .close-btn {
+            position: absolute;
+            top: 15px; left: 15px;
+            background: none; border: none;
+            font-size: 1.5rem; color: var(--accent-exam);
+            cursor: pointer;
+        }
+        .modal-links {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        .modal-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            font-weight: 600;
+            transition: all 0.2s;
+            text-align: right;
+        }
+        .modal-links a:hover {
+            background: var(--secondary-light);
+            border-color: var(--secondary);
+            color: var(--primary);
+            padding-right: 20px;
+        }
+
+        /* Container & Cards */
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 15px;
+        }
+
+        .section-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: clamp(1.5rem, 4vw, 3rem);
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        .section-card::before {
+            content: ''; position: absolute;
+            top: 0; right: 0; width: 4px; height: 100%;
+            background-color: var(--secondary);
+            border-radius: 0 var(--radius) var(--radius) 0;
+        }
+
+        .section-title {
+            font-family: 'Amiri', serif;
+            color: var(--primary);
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .page-num {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-family: 'Cairo', sans-serif;
+            border: 1px solid var(--secondary);
+            padding: 2px 10px;
+            border-radius: 4px;
+        }
+
+        /* Typography */
+        .definition-box {
+            background-color: var(--secondary-light);
+            border: 1px solid var(--border-color);
+            border-right: 4px solid var(--secondary);
+            padding: 15px;
+            margin: 15px 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        .alert {
+            padding: 15px; margin: 15px 0;
+            font-weight: 600; border: 1px solid var(--border-color);
+            background-color: var(--bg-color);
+        }
+        .alert-exam { border-right: 4px solid var(--accent-exam); }
+        .alert-exam::before { content: "أهمية امتحانية"; color: var(--accent-exam); display: block; font-weight: 800; font-size: 0.9rem; margin-bottom: 5px; }
+
+        /* Quiz Styles */
+        .quiz-section {
+            background: var(--card-bg);
+            border: 2px solid var(--secondary);
+            border-radius: var(--radius);
+            padding: clamp(1.5rem, 4vw, 3rem);
+            margin-top: 3rem;
+            box-shadow: var(--shadow);
+        }
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-family: 'Amiri', serif;
+            color: var(--primary);
+        }
+        .question-card {
+            border-bottom: 1px dashed var(--border-color);
+            padding: 20px 0;
+            margin-bottom: 10px;
+        }
+        .question-text {
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.2s;
+            background: var(--bg-color);
+            font-weight: 500;
+        }
+        .option-label:hover { background: var(--secondary-light); }
+        .option-label input { margin-left: 15px; transform: scale(1.2); accent-color: var(--secondary); }
+        
+        /* Quiz Results Styling */
+        .option-label.correct { background: rgba(76, 175, 80, 0.2); border-color: #4caf50; font-weight: bold; }
+        .option-label.wrong { background: rgba(244, 67, 54, 0.2); border-color: #f44336; }
+        
+        .submit-btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-family: 'Cairo', sans-serif;
+            font-weight: bold;
+            border-radius: var(--radius);
+            cursor: pointer;
+            display: block;
+            margin: 30px auto 0;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 300px;
+        }
+        .submit-btn:hover { background: var(--secondary); }
+
+        #quiz-result-msg {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: var(--radius);
+            display: none;
+        }
+
+        /* Floating Buttons */
+        #fab {
+            position: fixed; bottom: 20px; left: 20px;
+            background: var(--primary); color: var(--secondary);
+            border: 1px solid var(--secondary);
+            width: 45px; height: 45px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 18px; text-decoration: none;
+            opacity: 0; visibility: hidden; transition: all 0.3s; z-index: 1000;
+        }
+        #fab.visible { opacity: 1; visibility: visible; }
+        
+        .theme-toggle {
+            position: fixed; top: 20px; left: 20px;
+            background: var(--card-bg); border: 1px solid var(--secondary);
+            color: var(--secondary); padding: 8px 12px; border-radius: var(--radius);
+            cursor: pointer; font-weight: bold; font-family: 'Cairo', sans-serif; z-index: 1001;
+        }
+
+        footer { text-align: center; padding: 3rem 1.5rem; background-color: var(--card-bg); border-top: 1px solid var(--border-color); margin-top: 3rem; }
+
+        @media (min-width: 768px) {
+            .options-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="progressBar"></div>
+
+    <!-- Smart Menu Button -->
+    <button id="menu-btn" onclick="openModal()">
+        ☰ الفهرس
+    </button>
+    <button class="theme-toggle" onclick="toggleTheme()">☀️/🌙</button>
+
+    <!-- Fullscreen Modal Index -->
+    <div id="index-modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">✖</button>
+            <div class="modal-header">فهرس المحتويات</div>
+            <div class="modal-links" id="modalLinksContainer">
+                <a href="#topic1" onclick="closeModal()">أشكال السلوك الاجتماعي</a>
+                <a href="#topic2" onclick="closeModal()">تعريف مصطفى فهمي</a>
+                <a href="#topic3" onclick="closeModal()">تعريف كارتلدج</a>
+                <a href="#topic4" onclick="closeModal()">المنظور المعرفي</a>
+                <a href="#topic5" onclick="closeModal()">نموذج أرجيل</a>
+                <a href="#topic6" onclick="closeModal()">المنظور التكاملي</a>
+                <a href="#topic7" onclick="closeModal()">تصنيف المهارات (الطفل)</a>
+                <a href="#topic8" onclick="closeModal()">المهارات الأساسية (عايدة قاسم)</a>
+                <a href="#topic9" onclick="closeModal()">أهمية المهارات الاجتماعية</a>
+                <a href="#topic10" onclick="closeModal()">شروط اكتساب المهارة</a>
+                <a href="#topic11" onclick="closeModal()">إستراتيجيات الاكتساب</a>
+                <a href="#topic13" onclick="closeModal()">خصائص الأداء الماهر</a>
+                <a href="#topic14" onclick="closeModal()">مكونات وأبعاد المهارات</a>
+                <a href="#topic15" onclick="closeModal()">أشكال المهارات الاجتماعية</a>
+                <a href="#topic16" onclick="closeModal()">مهارة اتباع القواعد</a>
+                <a href="#topic17" onclick="closeModal()">نظريات التنمية</a>
+                <a href="#topic18" onclick="closeModal()">مهارة الاستقلال</a>
+                <a href="#topic19" onclick="closeModal()">العوامل المؤثرة بالاستقلال</a>
+                <a href="#topic20" onclick="closeModal()">الاستقلال عند زينب شقير</a>
+                <a href="#topic21" onclick="closeModal()">الموقف التعاوني</a>
+                <a href="#quiz-section" onclick="closeModal()" style="background: var(--primary); color: white; text-align: center; margin-top: 10px;">🎯 بدء الاختبار الشامل</a>
+            </div>
+        </div>
+    </div>
+
+    <header id="top">
+        <h1>شرح مهارات التواصل مع الآخرين</h1>
+        <p>الفصل الرابع - مراجعة أكاديمية شاملة ومبسطة</p>
+        <div class="author-badge">من إعداد: قيس جازي</div>
+    </header>
+
+    <div class="container">
+
+        <!-- Topic 1 -->
+        <section id="topic1" class="section-card">
+            <h2 class="section-title">أشكال السلوك الاجتماعي <span class="page-num">ص 101</span></h2>
+            <div class="definition-box">
+                التعريف المبسط: هي مجموعة التصرفات والانفعالات التي يظهرها المتعلمون في تفاعلاتهم اليومية، والتي قد تميل إلى الانحراف عن السلوك الطبيعي.
+            </div>
+            <p>عند دراسة مشكلات المتعلمين، نجد أن السلوك الاجتماعي ليس دائماً سوياً. هناك سلوكيات تعتبر عائقاً أمام التعلم وتحتاج لتقويم.</p>
+            <ul style="padding-right: 20px; margin-top: 10px;">
+                <li><strong>النشاط الزائد:</strong> الحركة المستمرة التي تعيق التركيز.</li>
+                <li><strong>الاندفاعية:</strong> التصرف دون تفكير (كالمقاطعة).</li>
+                <li><strong>التشتت:</strong> عدم القدرة على الانتباه.</li>
+                <li><strong>عدم الثبات الانفعالي:</strong> تقلب المزاج السريع.</li>
+            </ul>
+            <div class="alert alert-exam">هذه التصنيفات (النشاط الزائد، الاندفاعية، التشتت) تعبر عن السلوك "غير السوي" المعيق للتفاعل.</div>
+        </section>
+
+        <!-- Topic 2 -->
+        <section id="topic2" class="section-card">
+            <h2 class="section-title">تعريف مصطفى فهمي <span class="page-num">ص 102</span></h2>
+            <div class="definition-box">
+                التعريف المبسط: مقدرة الفرد على إنجاز عمل ما بدرجة عالية من الدقة، مع سهولة في الأداء، والاقتصاد في الجهد المبذول.
+            </div>
+            <p>يربط مصطفى فهمي بين الأداء الحركي/العقلي وبين الكفاءة العالية من خلال 3 شروط:</p>
+            <ol style="padding-right: 20px; margin-top: 10px;">
+                <li>الدقة (بلا أخطاء).</li>
+                <li>السهولة والسيطرة.</li>
+                <li>الاقتصاد في الجهد.</li>
+            </ol>
+            <div class="alert alert-exam">في الامتحان: كلمة (اقتصاد في الجهد + دقة) تعني فوراً "مصطفى فهمي".</div>
+        </section>
+
+        <!-- Topic 3 -->
+        <section id="topic3" class="section-card">
+            <h2 class="section-title">تعريف كارتلدج (Cartledge) <span class="page-num">ص 104</span></h2>
+            <div class="definition-box">
+                التعريف المبسط: هي السلوكيات التي يظهرها الفرد وتجلب له دعماً إيجابياً من البيئة، وتساعده على التفاعل والاعتماد على نفسه.
+            </div>
+            <p>يركز كارتلدج على الجانب الوظيفي للسلوك؛ فالمهارة هي التي تجعل الآخرين يتقبلونك وتجنبك العقاب وتزيد من استقلاليتك.</p>
+            <div class="alert alert-exam">ركز على: "السلوكيات المدعمة إيجابياً" و"الاعتماد على النفس".</div>
+        </section>
+
+        <!-- Topic 4 -->
+        <section id="topic4" class="section-card">
+            <h2 class="section-title">المنظور المعرفي <span class="page-num">ص 104</span></h2>
+            <p>المهارة الاجتماعية هي نتيجة لعمليات عقلية (إدراك، تفكير، تخطيط) للوصول إلى هدف. يرى "ترور" أنها علاقة وسيطة بين الوسيلة والغاية.</p>
+            <ul style="padding-right: 20px;">
+                <li><strong>الغاية والمقصد:</strong> هدف السلوك.</li>
+                <li><strong>الملاحظة والإدراك:</strong> قراءة الموقف.</li>
+                <li><strong>تعديل الأداء:</strong> تغيير الاستراتيجية عند الحاجة.</li>
+            </ul>
+        </section>
+
+        <!-- Topic 5 -->
+        <section id="topic5" class="section-card">
+            <h2 class="section-title">نموذج أرجيل (Argyle) <span class="page-num">ص 105</span></h2>
+            <p>نموذج حركي-دائري يتكون من 6 خطوات متسلسلة:</p>
+            <ol style="padding-right: 20px;">
+                <li>الدافع والهدف.</li>
+                <li>الإدراك.</li>
+                <li>الترجمة (التفكير في الرد).</li>
+                <li>الاستجابة الحركية (التنفيذ).</li>
+                <li>التغير في العالم الخارجي.</li>
+                <li><strong>التغذية المرتدة (Feedback):</strong> وهي أهم خطوة لتصحيح المسار.</li>
+            </ol>
+        </section>
+
+        <!-- Topic 6 -->
+        <section id="topic6" class="section-card">
+            <h2 class="section-title">المنظور التكاملي <span class="page-num">ص 106</span></h2>
+            <p>يرفض تجزئة الإنسان، ويعتبر المهارة محصلة تفاعل وتشابك ثلاثة جوانب معاً:</p>
+            <ul style="padding-right: 20px;">
+                <li><strong>الجانب المعرفي:</strong> الوعي والإدراك.</li>
+                <li><strong>الجانب الوجداني:</strong> التعاطف وضبط المشاعر.</li>
+                <li><strong>الجانب السلوكي:</strong> الترجمة اللفظية والحركية.</li>
+            </ul>
+        </section>
+
+        <!-- Topic 7 -->
+        <section id="topic7" class="section-card">
+            <h2 class="section-title">تصنيف إيليوت وجريشام <span class="page-num">ص 106</span></h2>
+            <p>صنفا مهارات الطفل لثلاثة أبعاد:</p>
+            <ol style="padding-right: 20px;">
+                <li><strong>تقبل النظير:</strong> مدى محبة الأقران له (وهو الأهم).</li>
+                <li><strong>التعريف السلوكي:</strong> مطابقة التصرفات للتوقعات.</li>
+                <li><strong>الصدق الاجتماعي:</strong> التنبؤ بنجاحه مستقبلاً.</li>
+            </ol>
+        </section>
+
+        <!-- Topic 8 -->
+        <section id="topic8" class="section-card">
+            <h2 class="section-title">المهارات الأساسية (عايدة قاسم) <span class="page-num">ص 107</span></h2>
+            <p>ركزت على المهارات التي تبني الاستقلالية للفرد (خاصة الفئات الخاصة)، مثل:</p>
+            <ul style="padding-right: 20px;">
+                <li>العناية بالذات (النظافة، الملابس).</li>
+                <li>التواصل اليومي (استخدام الهاتف).</li>
+                <li>الوعي البيئي (معرفة الزمن، النقود، عبور الطريق).</li>
+            </ul>
+        </section>
+
+        <!-- Topic 10 -->
+        <section id="topic10" class="section-card">
+            <h2 class="section-title">شروط اكتساب المهارة (سعدية بهادر) <span class="page-num">ص 111</span></h2>
+            <ol style="padding-right: 20px;">
+                <li>نموذج للتقليد والمحاكاة.</li>
+                <li>التركيز والانتباه.</li>
+                <li>التدريب والممارسة.</li>
+                <li>القدوة السليمة.</li>
+                <li>التوجيه والإشراف.</li>
+            </ol>
+        </section>
+
+        <!-- Topic 11 -->
+        <section id="topic11" class="section-card">
+            <h2 class="section-title">إستراتيجيات اكتساب المهارات <span class="page-num">ص 112</span></h2>
+            <ul style="padding-right: 20px;">
+                <li><strong>النمذجة:</strong> الملاحظة الحية أو المصورة.</li>
+                <li><strong>توكيد الذات:</strong> الدفاع عن الحقوق دون عدوانية.</li>
+                <li><strong>التغذية المرتدة:</strong> إعلام المتدرب بنتيجته.</li>
+                <li><strong>التلقين والإخفاء:</strong> مساعدة مؤقتة ثم سحبها.</li>
+                <li><strong>التشكيل:</strong> مكافأة المقاربات التدريجية لسلوك جديد.</li>
+                <li><strong>تحليل المهمات:</strong> تجزئة المهارة الصعبة.</li>
+            </ul>
+            <div class="alert alert-exam">الفرق دقيق: (التشكيل = تعزيز خطوات متقاربة) بينما (الإخفاء = سحب مساعدة تدريجياً).</div>
+        </section>
+
+        <!-- Topic 13 -->
+        <section id="topic13" class="section-card">
+            <h2 class="section-title">خصائص المهارات <span class="page-num">ص 116</span></h2>
+            <p>تتميز الأداء الماهر بـ:</p>
+            <ul style="padding-right: 20px;">
+                <li>تتابع الاستجابات.</li>
+                <li>التآزر الحسي - الحركي.</li>
+                <li>نقص التوتر العضلي (الاسترخاء)، وحذف الحركات الزائدة، والمرونة.</li>
+            </ul>
+        </section>
+
+        <!-- Topic 14 -->
+        <section id="topic14" class="section-card">
+            <h2 class="section-title">أبعاد المهارات (أرجيل) <span class="page-num">ص 117</span></h2>
+            <p>تشمل 8 أبعاد: التواصل غير اللفظي، اللفظي، التعاون، حل المشكلات، تقديم الذات، المرونة في المواقف، توكيد الذات، و <strong>مهارة التعزيز</strong> (المدح والتشجيع لكسب الود).</p>
+        </section>
+
+        <!-- Topic 16 -->
+        <section id="topic16" class="section-card">
+            <h2 class="section-title">اتباع القواعد والتعليمات <span class="page-num">ص 122</span></h2>
+            <p>لا يهدف للطاعة العمياء بل يهدف لإكساب الفرد <strong>"الضبط الذاتي"</strong> والتحكم بانفعالاته (مثل الاستئذان وآداب المائدة).</p>
+        </section>
+
+        <!-- Topic 17 -->
+        <section id="topic17" class="section-card">
+            <h2 class="section-title">نظريات التنمية <span class="page-num">ص 127</span></h2>
+            <ul style="padding-right: 20px;">
+                <li><strong>النضجية:</strong> الجينات والنضج البيولوجي هو الأساس.</li>
+                <li><strong>السلوكية:</strong> تعتمد على التجربة والخطأ والمكافأة.</li>
+                <li><strong>التعلم الاجتماعي (باندورا):</strong> التعلم بالملاحظة والمحاكاة والنمذجة.</li>
+            </ul>
+        </section>
+
+        <!-- Topic 18, 19, 20 -->
+        <section id="topic18" class="section-card">
+            <h2 class="section-title">الاستقلال <span class="page-num">ص 132</span></h2>
+            <p>هو حجر الزاوية ومتطلب للتعاون. جذوره في الطفولة بالثقة. <br>
+            <strong>عند زينب شقير:</strong> قسمته لمهارات حياة يومية، ومهارات عناية بالذات (نظافة، طعام، ملبس كالـ أزرار وغسل الأسنان).</p>
+        </section>
+
+        <!-- Topic 21 -->
+        <section id="topic21" class="section-card">
+            <h2 class="section-title">الموقف التعاوني <span class="page-num">ص 141</span></h2>
+            <p>يتميز الموقف التعاوني بوجود <strong>علاقة ارتباط موجبة</strong> (الاعتماد المتبادل)؛ فنجاح الفرد مرتبط بنجاح زملائه.</p>
+        </section>
+
+        <!-- QUIZ SECTION -->
+        <section id="quiz-section" class="quiz-section">
+            <h2 class="quiz-header">🎯 الاختبار التفاعلي الشامل (30 سؤال)</h2>
+            <p style="text-align: center; margin-bottom: 30px; font-weight: bold; color: var(--text-muted);">
+                اختبر فهمك للفصل الرابع. اختر الإجابة الصحيحة ثم اضغط على "إظهار النتيجة" في الأسفل.
+            </p>
+            
+            <div id="quiz-body">
+                <!-- Questions will be injected here by JS -->
+            </div>
+
+            <button class="submit-btn" onclick="submitQuiz()">إظهار النتيجة</button>
+            <div id="quiz-result-msg"></div>
+        </section>
+
+    </div>
+
+    <a href="#top" id="fab">▲</a>
+
+    <footer>
+        <div style="font-family: 'Amiri', serif; color: var(--secondary); font-size: 1.5rem;">البحث والتحليل الأكاديمي</div>
+        <p>تم تصميم هذا المحتوى التعليمي لتسهيل الفهم والمراجعة للامتحانات بطابع تفاعلي ورصين.</p>
+        <p style="margin-top: 15px; color: var(--secondary); font-weight: bold;">من إعداد: قيس جازي</p>
+    </footer>
+
+    <script>
+        // --- Theme Logic ---
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute("data-theme");
+            if (currentTheme === "dark") {
+                document.documentElement.removeAttribute("data-theme");
+                localStorage.setItem("theme", "light");
+            } else {
+                document.documentElement.setAttribute("data-theme", "dark");
+                localStorage.setItem("theme", "dark");
+            }
+        }
+        window.onload = function() {
+            if (localStorage.getItem("theme") === "dark") {
+                document.documentElement.setAttribute("data-theme", "dark");
+            }
+            renderQuiz();
+        };
+
+        // --- Scroll Logic ---
+        window.onscroll = function() {
+            var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            var scrolled = (winScroll / height) * 100;
+            document.getElementById("progressBar").style.width = scrolled + "%";
+
+            var fab = document.getElementById("fab");
+            if (winScroll > 400) fab.classList.add("visible");
+            else fab.classList.remove("visible");
+        };
+
+        // --- Modal Logic ---
+        function openModal() { document.getElementById('index-modal').classList.add('active'); }
+        function closeModal() { document.getElementById('index-modal').classList.remove('active'); }
+
+        // --- Quiz Data (30 Questions) ---
+        const quizData = [
+            { q: "أي مما يلي لا يعد من أشكال السلوك الاجتماعي غير السوي المعيق للتعلم؟", options: ["التشتت", "النشاط الزائد", "التعاون", "الاندفاعية"], ans: 2 },
+            { q: "الطالب الذي يقاطع المعلم باستمرار ويجيب قبل اكتمال السؤال يعاني من:", options: ["الاندفاعية", "التشتت", "النشاط الزائد", "عدم الثبات الانفعالي"], ans: 0 },
+            { q: "تعريف المهارة بأنها 'إنجاز العمل بدقة وسهولة واقتصاد في الجهد' يعود للعالم:", options: ["كارتلدج", "مصطفى فهمي", "أرجيل", "باندورا"], ans: 1 },
+            { q: "الشرط الذي لا ينتمي لتعريف مصطفى فهمي للمهارة هو:", options: ["الدقة", "السهولة", "الاقتصاد في الجهد", "التغذية المرتدة"], ans: 3 },
+            { q: "ركز كارتلدج في تعريفه للمهارة الاجتماعية على:", options: ["العمليات العقلية", "السلوكيات المدعمة إيجابياً والاعتماد على النفس", "الاقتصاد في الجهد", "المحاكاة والتقليد"], ans: 1 },
+            { q: "المنظور الذي يعتبر المهارة الاجتماعية 'علاقة وسيطة بين الوسيلة والغاية' هو المنظور:", options: ["المعرفي", "السلوكي", "التكاملي", "النضجي"], ans: 0 },
+            { q: "حسب نموذج أرجيل، ما هي الخطوة التي تلي 'الترجمة' مباشرة؟", options: ["الاستجابة الحركية", "الإدراك", "التغير الخارجي", "التغذية المرتدة"], ans: 0 },
+            { q: "المحور الأساسي في نموذج أرجيل والذي يسمح بتصحيح المسار هو:", options: ["الدافع", "الاستجابة", "التغذية المرتدة", "الترجمة"], ans: 2 },
+            { q: "المنظور الذي يجمع بين الجانب المعرفي والوجداني والسلوكي معاً هو المنظور:", options: ["المعرفي", "السلوكي", "التكاملي", "التحليلي"], ans: 2 },
+            { q: "صنف 'إيليوت وجريشام' مهارات الطفل لثلاثة أبعاد، أي مما يلي ليس منها؟", options: ["تقبل النظير", "التعريف السلوكي", "الصدق الاجتماعي", "الاقتصاد في الجهد"], ans: 3 },
+            { q: "البعد الأقوى للحكم على كفاءة الطفل اجتماعياً عند إيليوت وجريشام هو:", options: ["تقبل النظير", "الصدق الاجتماعي", "توكيد الذات", "اتباع القواعد"], ans: 0 },
+            { q: "ركزت 'عايدة قاسم' في مهاراتها الأساسية على:", options: ["المهارات الاستقلالية والعناية بالذات", "التعاون اللفظي", "المهارات التوكيدية", "حل المشكلات المعقدة"], ans: 0 },
+            { q: "أي مما يلي ليس من شروط اكتساب المهارة عند سعدية بهادر؟", options: ["النموذج والمحاكاة", "التدريب والممارسة", "التوجيه والإشراف", "النضج البيولوجي فقط"], ans: 3 },
+            { q: "إستراتيجية تعتمد على تعزيز المقاربات التدريجية لسلوك جديد غير موجود أصلاً هي:", options: ["التلقين", "الإخفاء", "التشكيل", "لعب الدور"], ans: 2 },
+            { q: "مصطلحا التلقين والإخفاء يعنيان:", options: ["تقديم مساعدة مؤقتة ثم سحبها تدريجياً", "تقديم تعزيز مستمر", "تجزئة المهارة لخطوات صغيرة", "مكافأة السلوك الجديد"], ans: 0 },
+            { q: "تدريب توكيد الذات يهدف إلى:", options: ["تمثيل دور درامي خيالي", "التعبير الصادق عن الحقوق والمشاعر بدون عدوانية", "سحب المساعدة تدريجياً", "مراقبة نموذج حي فقط"], ans: 1 },
+            { q: "إعلام المتدرب بنتيجة أدائه مباشرة لتصحيح أخطائه يسمى:", options: ["التغذية المرتدة", "انتقال الأثر", "لعب الدور", "النمذجة"], ans: 0 },
+            { q: "من خصائص الأداء الماهر:", options: ["كثرة الحركات", "التوتر العضلي", "التسرع", "حذف الحركات الزائدة والاقتصاد في الجهد"], ans: 3 },
+            { q: "القدرة على تكييف الأداء وتغيير الأسلوب عند مواجهة عقبة يسمى:", options: ["الانتظام", "المرونة", "الثقة", "التآزر"], ans: 1 },
+            { q: "التعبير عن الآراء بشجاعة ورفض الطلبات بتهذيب يندرج تحت مهارة:", options: ["التعزيز", "توكيد الذات", "تقديم الذات", "التواصل غير اللفظي"], ans: 1 },
+            { q: "من أبعاد المهارات الاجتماعية عند أرجيل 'مهارة التعزيز' ومن أمثلتها:", options: ["المدح والتشجيع والدعم النفسي", "لغة الجسد", "حل الخلافات", "رفض الطلبات"], ans: 0 },
+            { q: "تدريب الطفل على 'اتباع التعليمات' يهدف أساساً إلى إكسابه:", options: ["الطاعة العمياء المطلقة", "الخوف من السلطة", "الضبط الذاتي والتحكم الانفعالي", "التبعية المطلقة"], ans: 2 },
+            { q: "النظرية التي ترى أن المهارة تكتسب عبر 'الملاحظة والتقليد والمحاكاة' هي:", options: ["النظرية السلوكية", "النظرية النضجية", "نظرية التعلم الاجتماعي (باندورا)", "النظرية المعرفية"], ans: 2 },
+            { q: "النظرية السلوكية تفسر اكتساب المهارة من خلال:", options: ["الوراثة والجينات", "الملاحظة والنمذجة", "التجربة والخطأ والمكافأة (التعزيز)", "النضج البيولوجي فقط"], ans: 2 },
+            { q: "يرى إريكسون أن جذور 'الاستقلال' تمتد إلى:", options: ["مرحلة الطفولة المبكرة بناء على ثقة الوالدين وتقبلهم", "المراهقة المتأخرة", "البيئة المدرسية فقط", "مرحلة الشباب"], ans: 0 },
+            { q: "الحماية الزائدة المفرطة من الوالدين تؤدي إلى:", options: ["نمو الاستقلال", "نمو الاتكالية ومشاعر الشك", "زيادة الثقة بالنفس", "تنمية التعاون"], ans: 1 },
+            { q: "غسل الوجه واستخدام أدوات الطعام يندرج عند زينب شقير تحت مهارات:", options: ["العناية بالذات", "الحياة اليومية", "التواصل اللفظي", "التوكيد"], ans: 0 },
+            { q: "الموقف التعاوني يتميز بوجود:", options: ["علاقة ارتباط موجبة (اعتماد متبادل) بين أهداف الأفراد", "علاقة ارتباط سالبة", "تنافس شديد واحتكار للمعلومات", "فردية مطلقة"], ans: 0 },
+            { q: "التحدث في الهاتف ومعرفة فئات النقود من المهارات التي ركزت عليها:", options: ["سعدية بهادر", "زينب شقير", "عايدة قاسم", "إيليوت وجريشام"], ans: 2 },
+            { q: "التآزر الحسي الحركي كإحدى خصائص المهارة يعني:", options: ["سلاسة الحركات", "الاسترخاء العضلي", "التنسيق العالي بين الحواس والعضلات", "السرعة في التنفيذ فقط"], ans: 2 }
+        ];
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-body');
+            let html = '';
+            quizData.forEach((q, index) => {
+                html += `
+                <div class="question-card" id="q-card-${index}">
+                    <div class="question-text">${index + 1}. ${q.q}</div>
+                    <div class="options-grid">
+                        ${q.options.map((opt, i) => `
+                            <label class="option-label" id="lbl-${index}-${i}">
+                                <input type="radio" name="q${index}" value="${i}">
+                                ${opt}
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function submitQuiz() {
+            let score = 0;
+            let answered = 0;
+
+            quizData.forEach((q, index) => {
+                const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                
+                // Reset styling
+                q.options.forEach((_, i) => {
+                    document.getElementById(`lbl-${index}-${i}`).classList.remove('correct', 'wrong');
+                });
+
+                if (selected) {
+                    answered++;
+                    const userAns = parseInt(selected.value);
+                    if (userAns === q.ans) {
+                        score++;
+                        document.getElementById(`lbl-${index}-${userAns}`).classList.add('correct');
+                    } else {
+                        document.getElementById(`lbl-${index}-${userAns}`).classList.add('wrong');
+                        document.getElementById(`lbl-${index}-${q.ans}`).classList.add('correct');
+                    }
+                } else {
+                    // Highlight correct if not answered
+                    document.getElementById(`lbl-${index}-${q.ans}`).classList.add('correct');
+                }
+            });
+
+            const msgDiv = document.getElementById('quiz-result-msg');
+            msgDiv.style.display = 'block';
+            
+            if (answered < 30) {
+                msgDiv.innerHTML = `لقد أجبت على ${answered} من أصل 30 سؤال.<br> نتيجتك: <span style="color:var(--primary); font-size:2rem;">${score} / 30</span>`;
+                msgDiv.style.background = "var(--secondary-light)";
+                msgDiv.style.color = "var(--text-main)";
+            } else {
+                let text = "";
+                if(score >= 25) { text = "ممتاز جداً! أنت مستعد للامتحان بامتياز. 🌟"; msgDiv.style.background = "rgba(76, 175, 80, 0.2)"; msgDiv.style.color = "#2e7d32";}
+                else if (score >= 15) { text = "جيد، لكنك تحتاج لمراجعة بعض النقاط. 📚"; msgDiv.style.background = "rgba(255, 152, 0, 0.2)"; msgDiv.style.color = "#ef6c00";}
+                else { text = "عليك إعادة دراسة الفصل بتركيز أكبر. 📖"; msgDiv.style.background = "rgba(244, 67, 54, 0.2)"; msgDiv.style.color = "#c62828";}
+                
+                msgDiv.innerHTML = `النتيجة النهائية: <span style="font-size:2rem;">${score} / 30</span><br>${text}`;
+            }
+        }
+    </script>
+</body>
+</html>
